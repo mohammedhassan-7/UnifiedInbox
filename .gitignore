@@ -1,0 +1,32 @@
+node_modules/
+dist/
+build/
+.env
+*.log
+.DS_Store
+Thumbs.db
+*.sqlite
+*.db
+prisma/*.db
+prisma/*.db-journal
+coverage/
+.nyc_output/
+*.local
+.vscode/
+.idea/
+
+COMPLETE-SETUP-GUIDE.md
+README-USB.md
+UnifiedInbox-Guide.pdf
+*.bat
+
+# Backups (may contain sensitive data)
+backups/
+backend/.env
+frontend/.env
+
+# Tests
+__tests__/
+*.test.ts
+*.test.js
+jest.config.js

@@ -1,0 +1,198 @@
+// This is your Prisma schema file
+// Learn more about it at: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model for authentication (optional, for admin access)
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("user") // "admin", "user"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+// Channel credentials stored securely
+model Credential {
+  id        String   @id @default(uuid())
+  channel   String   // whatsapp, instagram, messenger, telegram, email
+  key       String   // e.g., "access_token", "bot_token", "smtp_password"
+  value     String   // encrypted value
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([channel, key])
+  @@map("credentials")
+}
+
+// Supported channels
+model Channel {
+  id           String         @id @default(uuid())
+  name         String         @unique // whatsapp, instagram, messenger, telegram, email
+  displayName  String         // "WhatsApp", "Instagram DM", etc.
+  icon         String?        // Icon identifier
+  color        String?        // Brand color hex
+  isEnabled    Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  conversations Conversation[]
+
+  @@map("channels")
+}
+
+// Contact information (unified across channels)
+model Contact {
+  id            String         @id @default(uuid())
+  externalId    String?        // Platform-specific ID (wa_id, psid, etc.)
+  channel       String         // Which channel this contact is from
+  name          String?
+  phone         String?
+  email         String?
+  avatarUrl     String?
+  metadata      String?        // JSON string for additional data
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  conversations Conversation[]
+
+  @@unique([externalId, channel])
+  @@map("contacts")
+}
+
+// Conversation/Thread
+model Conversation {
+  id              String    @id @default(uuid())
+  channelId       String
+  channel         Channel   @relation(fields: [channelId], references: [id])
+  contactId       String
+  contact         Contact   @relation(fields: [contactId], references: [id])
+  subject         String?   // For email threads
+  status          String    @default("open") // "open", "resolved", "archived"
+  isUnread        Boolean   @default(true)
+  lastMessageAt   DateTime  @default(now())
+  lastMessageText String?
+  metadata        String?   // JSON string for channel-specific data
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  messages        Message[]
+
+  @@index([channelId])
+  @@index([contactId])
+  @@index([status])
+  @@index([lastMessageAt])
+  @@map("conversations")
+}
+
+// Individual messages
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  externalId     String?      // Platform message ID
+  direction      String       // "inbound" or "outbound"
+  content        String       // Message text content
+  contentType    String       @default("text") // "text", "image", "file", "audio", "video"
+  status         String       @default("sent") // "pending", "sent", "delivered", "read", "failed"
+  metadata       String?      // JSON string for additional data
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  attachments    Attachment[]
+
+  @@index([conversationId])
+  @@index([createdAt])
+  @@map("messages")
+}
+
+// File attachments
+model Attachment {
+  id        String   @id @default(uuid())
+  messageId String
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  filename  String
+  mimeType  String
+  size      Int
+  url       String   // Local path or external URL
+  createdAt DateTime @default(now())
+
+  @@map("attachments")
+}
+
+// Webhook logs for debugging
+model WebhookLog {
+  id        String   @id @default(uuid())
+  channel   String
+  payload   String   // JSON payload
+  headers   String?  // JSON headers
+  processed Boolean  @default(false)
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([channel])
+  @@index([createdAt])
+  @@map("webhook_logs")
+}
+
+// App settings
+model Setting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// Message templates with attachments support
+model Template {
+  id          String               @id @default(uuid())
+  name        String
+  body        String               // Template body with placeholders like {{name}}, {{course}}
+  variables   String               @default("[]") // JSON array of variable names used in the template
+  category    String?              // Optional category for organizing templates
+  isActive    Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  attachments TemplateAttachment[]
+
+  @@map("templates")
+}
+
+// Template attachments
+model TemplateAttachment {
+  id         String   @id @default(uuid())
+  templateId String
+  template   Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  filename   String
+  mimeType   String
+  size       Int
+  url        String   // Local path or external URL
+  createdAt  DateTime @default(now())
+
+  @@map("template_attachments")
+}
+
+// Backup logs
+model BackupLog {
+  id        String   @id @default(uuid())
+  filename  String
+  size      Int
+  type      String   // "backup" or "restore"
+  status    String   @default("completed") // "completed", "failed"
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("backup_logs")
+}

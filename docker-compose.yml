@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: unified-inbox-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATABASE_URL=file:./data/prod.db
+      - MOCK_MODE=true
+      - FRONTEND_URL=http://localhost
+      # Add your API keys here or use .env file
+      # - WHATSAPP_PHONE_NUMBER_ID=
+      # - WHATSAPP_ACCESS_TOKEN=
+      # - TELEGRAM_BOT_TOKEN=
+    volumes:
+      - backend-data:/app/data
+      - ./backend/prisma:/app/prisma
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: unified-inbox-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend-data:

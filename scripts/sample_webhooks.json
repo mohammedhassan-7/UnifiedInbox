@@ -1,0 +1,347 @@
+{
+  "whatsapp": {
+    "description": "WhatsApp Cloud API webhook payload for incoming text message",
+    "payload": {
+      "object": "whatsapp_business_account",
+      "entry": [
+        {
+          "id": "BUSINESS_ACCOUNT_ID",
+          "changes": [
+            {
+              "value": {
+                "messaging_product": "whatsapp",
+                "metadata": {
+                  "display_phone_number": "15551234567",
+                  "phone_number_id": "PHONE_NUMBER_ID"
+                },
+                "contacts": [
+                  {
+                    "profile": {
+                      "name": "John Student"
+                    },
+                    "wa_id": "15559876543"
+                  }
+                ],
+                "messages": [
+                  {
+                    "from": "15559876543",
+                    "id": "wamid.HBgLMTU1NTk4NzY1NDMVAgARGBI5QUNBQ0FCQkFCQkFCQkFCQkE=",
+                    "timestamp": "1699900000",
+                    "text": {
+                      "body": "Hello! I have a question about enrollment for next semester."
+                    },
+                    "type": "text"
+                  }
+                ]
+              },
+              "field": "messages"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "whatsapp_image": {
+    "description": "WhatsApp Cloud API webhook payload for incoming image message",
+    "payload": {
+      "object": "whatsapp_business_account",
+      "entry": [
+        {
+          "id": "BUSINESS_ACCOUNT_ID",
+          "changes": [
+            {
+              "value": {
+                "messaging_product": "whatsapp",
+                "metadata": {
+                  "display_phone_number": "15551234567",
+                  "phone_number_id": "PHONE_NUMBER_ID"
+                },
+                "contacts": [
+                  {
+                    "profile": {
+                      "name": "Jane Parent"
+                    },
+                    "wa_id": "15551112222"
+                  }
+                ],
+                "messages": [
+                  {
+                    "from": "15551112222",
+                    "id": "wamid.IMAGE_MESSAGE_ID",
+                    "timestamp": "1699900100",
+                    "type": "image",
+                    "image": {
+                      "caption": "Here is my child's ID card for verification",
+                      "mime_type": "image/jpeg",
+                      "sha256": "abc123def456",
+                      "id": "MEDIA_ID_123456"
+                    }
+                  }
+                ]
+              },
+              "field": "messages"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "instagram": {
+    "description": "Instagram Messaging API webhook payload",
+    "payload": {
+      "object": "instagram",
+      "entry": [
+        {
+          "time": 1699900000000,
+          "id": "INSTAGRAM_BUSINESS_ACCOUNT_ID",
+          "messaging": [
+            {
+              "sender": {
+                "id": "SENDER_IGSID"
+              },
+              "recipient": {
+                "id": "PAGE_IGSID"
+              },
+              "timestamp": 1699900000000,
+              "message": {
+                "mid": "MESSAGE_ID_123",
+                "text": "Hi! Can you tell me more about your summer programs?"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "instagram_story_reply": {
+    "description": "Instagram story reply webhook payload",
+    "payload": {
+      "object": "instagram",
+      "entry": [
+        {
+          "time": 1699900200000,
+          "id": "INSTAGRAM_BUSINESS_ACCOUNT_ID",
+          "messaging": [
+            {
+              "sender": {
+                "id": "SENDER_IGSID"
+              },
+              "recipient": {
+                "id": "PAGE_IGSID"
+              },
+              "timestamp": 1699900200000,
+              "message": {
+                "mid": "STORY_REPLY_MESSAGE_ID",
+                "text": "Love this! When does registration open?",
+                "reply_to": {
+                  "story": {
+                    "url": "https://example.com/story.jpg",
+                    "id": "STORY_ID"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "messenger": {
+    "description": "Facebook Messenger webhook payload",
+    "payload": {
+      "object": "page",
+      "entry": [
+        {
+          "id": "PAGE_ID",
+          "time": 1699900000000,
+          "messaging": [
+            {
+              "sender": {
+                "id": "SENDER_PSID"
+              },
+              "recipient": {
+                "id": "PAGE_ID"
+              },
+              "timestamp": 1699900000000,
+              "message": {
+                "mid": "m_MESSAGE_ID",
+                "text": "Hello! I saw your ad about the new course offerings. Can you send me more information?"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "messenger_attachment": {
+    "description": "Facebook Messenger webhook with attachment",
+    "payload": {
+      "object": "page",
+      "entry": [
+        {
+          "id": "PAGE_ID",
+          "time": 1699900100000,
+          "messaging": [
+            {
+              "sender": {
+                "id": "SENDER_PSID"
+              },
+              "recipient": {
+                "id": "PAGE_ID"
+              },
+              "timestamp": 1699900100000,
+              "message": {
+                "mid": "m_ATTACHMENT_MESSAGE_ID",
+                "attachments": [
+                  {
+                    "type": "image",
+                    "payload": {
+                      "url": "https://example.com/uploaded_image.jpg"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "telegram": {
+    "description": "Telegram Bot API webhook payload for text message",
+    "payload": {
+      "update_id": 123456789,
+      "message": {
+        "message_id": 42,
+        "from": {
+          "id": 987654321,
+          "is_bot": false,
+          "first_name": "Alex",
+          "last_name": "Johnson",
+          "username": "alexj_student",
+          "language_code": "en"
+        },
+        "chat": {
+          "id": 987654321,
+          "first_name": "Alex",
+          "last_name": "Johnson",
+          "username": "alexj_student",
+          "type": "private"
+        },
+        "date": 1699900000,
+        "text": "Hello! I'm a prospective student. Can you tell me about application deadlines?"
+      }
+    }
+  },
+  "telegram_photo": {
+    "description": "Telegram Bot API webhook payload for photo message",
+    "payload": {
+      "update_id": 123456790,
+      "message": {
+        "message_id": 43,
+        "from": {
+          "id": 987654321,
+          "is_bot": false,
+          "first_name": "Alex",
+          "last_name": "Johnson",
+          "username": "alexj_student"
+        },
+        "chat": {
+          "id": 987654321,
+          "type": "private"
+        },
+        "date": 1699900100,
+        "photo": [
+          {
+            "file_id": "AgACAgIAAxkBAAIBZ2V..._small",
+            "file_unique_id": "AQADAgAT_small",
+            "file_size": 1024,
+            "width": 90,
+            "height": 90
+          },
+          {
+            "file_id": "AgACAgIAAxkBAAIBZ2V..._medium",
+            "file_unique_id": "AQADAgAT_medium",
+            "file_size": 10240,
+            "width": 320,
+            "height": 320
+          },
+          {
+            "file_id": "AgACAgIAAxkBAAIBZ2V..._large",
+            "file_unique_id": "AQADAgAT_large",
+            "file_size": 51200,
+            "width": 800,
+            "height": 800
+          }
+        ],
+        "caption": "Here's my transcript for your review"
+      }
+    }
+  },
+  "telegram_document": {
+    "description": "Telegram Bot API webhook payload for document message",
+    "payload": {
+      "update_id": 123456791,
+      "message": {
+        "message_id": 44,
+        "from": {
+          "id": 987654321,
+          "is_bot": false,
+          "first_name": "Alex",
+          "last_name": "Johnson"
+        },
+        "chat": {
+          "id": 987654321,
+          "type": "private"
+        },
+        "date": 1699900200,
+        "document": {
+          "file_id": "BQACAgIAAxkBAAIC...",
+          "file_unique_id": "AgADlgAD...",
+          "file_name": "application_form.pdf",
+          "mime_type": "application/pdf",
+          "file_size": 245760
+        },
+        "caption": "Completed application form attached"
+      }
+    }
+  },
+  "email": {
+    "description": "Email webhook payload (simulated from IMAP polling or forwarding service)",
+    "payload": {
+      "from": "parent@example.com",
+      "fromName": "Sarah Parent",
+      "to": "admissions@school.edu",
+      "subject": "Question about tuition and financial aid",
+      "text": "Dear Admissions Team,\n\nI am writing to inquire about tuition costs for the upcoming academic year and whether financial aid options are available.\n\nWe are very interested in enrolling our child in your program.\n\nThank you for your time.\n\nBest regards,\nSarah Parent",
+      "html": "<p>Dear Admissions Team,</p><p>I am writing to inquire about tuition costs for the upcoming academic year and whether financial aid options are available.</p><p>We are very interested in enrolling our child in your program.</p><p>Thank you for your time.</p><p>Best regards,<br>Sarah Parent</p>",
+      "messageId": "<unique-message-id-12345@example.com>",
+      "date": "2024-01-15T10:30:00Z",
+      "attachments": []
+    }
+  },
+  "email_with_attachment": {
+    "description": "Email webhook payload with attachment",
+    "payload": {
+      "from": "student@example.com",
+      "fromName": "Michael Student",
+      "to": "documents@school.edu",
+      "subject": "Application Documents Submission",
+      "text": "Please find attached my completed application documents including transcript and recommendation letter.",
+      "messageId": "<documents-submission-67890@example.com>",
+      "date": "2024-01-15T14:45:00Z",
+      "attachments": [
+        {
+          "filename": "transcript.pdf",
+          "contentType": "application/pdf",
+          "size": 245000
+        },
+        {
+          "filename": "recommendation_letter.pdf",
+          "contentType": "application/pdf",
+          "size": 128000
+        }
+      ]
+    }
+  }
+}
